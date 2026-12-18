@@ -18,6 +18,8 @@ capitalizeListTitles = false
 [params]
 	description = 'Bruno Saboia: software engineer and economist in Switzerland. Writing, papers, projects and CV.'
 	author = 'Bruno Saboia'
+	# As on papers and the CV; search engines use it to tie them to this site.
+	fullName = 'Bruno Saboia de Albuquerque'
 	email = 'bruno@saboia.it'
 	github = 'brunosaboia'
 	linkedin = 'brunosaboia'

@@ -1,0 +1,65 @@
+{{- /*
+Link previews and structured data. Open Graph is what LinkedIn, Mastodon,
+Slack, messengers and X read to draw a shared link's card; every page uses
+the mountain, cropped to the 1200 × 630 those cards expect. JSON-LD tells
+search engines who the site is about (home and About) and what a post is.
+*/ -}}
+{{- $isPost := and .IsPage (eq .Section "writing") }}
+{{- $title := cond .IsHome site.Title .Title }}
+{{- $desc := or .Description site.Params.description }}
+{{- $lang := or .Params.language site.Language.Locale }}
+{{- $iso := "2006-01-02T15:04:05Z07:00" }}
+{{- $card := (resources.Get "images/alpenglow.jpg").Process "fill 1200x630 Center jpg q82" }}
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:type" content="{{ cond $isPost "article" "website" }}">
+<meta property="og:locale" content="{{ replace $lang "-" "_" }}">
+<meta property="og:image" content="{{ $card.Permalink }}">
+<meta property="og:image:width" content="{{ $card.Width }}">
+<meta property="og:image:height" content="{{ $card.Height }}">
+<meta property="og:image:alt" content="Snow-capped peaks glowing pink at sunset, above an alpine village and meadows">
+<meta name="twitter:card" content="summary_large_image">
+{{- if $isPost }}
+<meta property="article:published_time" content="{{ .Date.Format $iso }}">
+{{- with .Params.updated }}
+<meta property="article:modified_time" content="{{ time.Format $iso . }}">
+{{- end }}
+{{- range .GetTerms "tags" }}
+<meta property="article:tag" content="{{ .LinkTitle }}">
+{{- end }}
+{{- end }}
+{{- $person := dict
+	"@type" "Person"
+	"@id" (printf "%s#person" site.Home.Permalink)
+	"name" site.Params.author
+	"alternateName" site.Params.fullName
+	"url" site.Home.Permalink
+	"jobTitle" "Software engineer"
+	"sameAs" (slice (printf "https://github.com/%s" site.Params.github) (printf "https://www.linkedin.com/in/%s" site.Params.linkedin))
+}}
+{{- $ld := dict }}
+{{- if or .IsHome (eq .Path "/about") }}
+	{{- $ld = merge $person (dict "@context" "https://schema.org") }}
+{{- else if $isPost }}
+	{{- $ld = dict
+		"@context" "https://schema.org"
+		"@type" "BlogPosting"
+		"headline" .Title
+		"description" $desc
+		"url" .Permalink
+		"mainEntityOfPage" .Permalink
+		"datePublished" (.Date.Format $iso)
+		"dateModified" (time.Format $iso (or .Params.updated .Date))
+		"inLanguage" $lang
+		"image" $card.Permalink
+		"author" $person
+	}}
+	{{- $keywords := slice }}
+	{{- range .GetTerms "tags" }}{{ $keywords = $keywords | append .LinkTitle }}{{ end }}
+	{{- with $keywords }}{{ $ld = merge $ld (dict "keywords" .) }}{{ end }}
+{{- end }}
+{{- with $ld }}
+<script type="application/ld+json">{{ . | jsonify | safeJS }}</script>
+{{- end }}
