@@ -1,0 +1,32 @@
+# Listed on /writing/, newest first. Published papers are as registered for
+# their DOI (https://api.crossref.org/works/<doi>), so they read the way
+# they're cited elsewhere.
+papers:
+  - title: The Digital Era of Information Overflow and its Underlying “Choice Paradox”
+    authors: [Bruno Saboia de Albuquerque]
+    note: Working paper
+    year: 2023
+    url: https://github.com/brunosaboia/decision-paradox-paper
+    link: LaTeX source on GitHub
+
+  - title: "Over the Cliff: How Brazil’s 2004–2016 Business Cycle Became Its Worst Recession in a Century"
+    authors: [Henrique Maia, Dale Steinreich, Bruno Saboia de Albuquerque]
+    journal: Quarterly Journal of Austrian Economics
+    volume: 22
+    issue: 3
+    pages: 383–427
+    year: 2019
+    doi: 10.35297/qjae.010027
+
+  - title: "Understanding Bitcoins: Facts and Questions"
+    authors: [Bruno Saboia de Albuquerque, Marcelo de Castro Callado]
+    journal: Revista Brasileira de Economia
+    volume: 69
+    issue: 1
+    pages: 3–16
+    year: 2015
+    doi: 10.5935/0034-7140.20150001
+
+# Markdown, shown after the papers. It names no one: the theses' authors are
+# students, and the review PDFs on saboia.it are deliberately not linked.
+reviews: I've also reviewed five bachelor theses in economics (2021–22) and a paper for the *Journal of Libertarian Studies* (2023).

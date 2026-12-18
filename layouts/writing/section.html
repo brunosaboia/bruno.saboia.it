@@ -8,5 +8,36 @@
 	<h2 id="year-{{ .Key }}">{{ .Key }}</h2>
 	{{ partial "post-list.html" (dict "pages" .Pages "format" "2 January") }}
 </section>
+{{- else }}
+<p class="meta">No posts yet. Subscribe to the <a href="{{ "index.xml" | relURL }}">RSS feed</a> to get the first one.</p>
+{{- end }}
+{{- with hugo.Data.papers }}
+<section class="papers" aria-labelledby="papers">
+	<h2 id="papers">Papers</h2>
+	{{- /* Chicago style: Journal 22, no. 3 (2019): 383–427. DOIs are shown in
+	     full, as Crossref asks, so they can be copied as they are. */}}
+	<ol class="citations">
+		{{- range .papers }}
+		<li>
+			<p class="citation-title">{{ .title }}</p>
+			<p>
+				{{- delimit .authors ", " " and " }}.
+				{{- with .journal }} <cite>{{ . }}</cite>{{ end }}
+				{{- with .volume }} {{ . }}{{ end }}
+				{{- with .issue }}, no. {{ . }}{{ end }}
+				{{- with .note }} {{ . }}{{ end }} ({{ .year }})
+				{{- with .pages }}: {{ . }}{{ end }}.
+			</p>
+			<p>
+				{{- with .doi }}<a class="doi" href="https://doi.org/{{ . }}">https://doi.org/{{ . }}</a>
+				{{- else }}<a href="{{ .url }}">{{ .link }}</a>{{ end -}}
+			</p>
+		</li>
+		{{- end }}
+	</ol>
+	{{- with .reviews }}
+	<p class="reviews">{{ . | markdownify }}</p>
+	{{- end }}
+</section>
 {{- end }}
 {{ end }}
