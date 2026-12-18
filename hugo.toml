@@ -31,6 +31,13 @@ capitalizeListTitles = false
 		pdf = 'https://saboia.it/assets/pdf/cv/cv.pdf'
 		plain = 'https://saboia.it/assets/pdf/cv/cv-ats-nolinks.pdf'
 
+# Publish only the files a page actually uses. A post's photo is shown as
+# resized WebP copies; its original, often large and carrying EXIF data such
+# as where it was taken, stays out of the site.
+[[cascade]]
+	[cascade.build]
+		publishResources = false
+
 [taxonomies]
 	tag = 'tags'
 
@@ -45,6 +52,11 @@ capitalizeListTitles = false
 
 [markup.goldmark.renderer]
 	unsafe = false
+
+# An image on its own line reaches the render hook unwrapped, so it can become
+# a <figure> (layouts/_markup/render-image.html).
+[markup.goldmark.parser]
+	wrapStandAloneImageWithinParagraph = false
 
 [markup.highlight]
 	# Colours come from assets/css/syntax.css, so they follow light/dark mode.

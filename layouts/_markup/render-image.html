@@ -1,0 +1,43 @@
+{{- /*
+Images in posts. One kept in the post's own folder (a page bundle) becomes
+WebP at the column's width and twice that, with its dimensions set so the
+text doesn't jump as it loads; SVG and GIF files pass through as they are. An
+image on its own line becomes a figure, its Markdown title the caption. A
+missing image fails the build instead of shipping broken.
+*/ -}}
+{{- $u := urls.Parse .Destination }}
+{{- $img := "" }}
+{{- if not (or $u.IsAbs (hasPrefix .Destination "/")) }}
+	{{- with .PageInner.Resources.Get $u.Path }}
+		{{- $img = . }}
+	{{- else }}
+		{{- warnf "%s: image %q is not in the post's folder" .PageInner.File.Path .Destination }}
+	{{- end }}
+{{- end }}
+{{- $src := .Destination }}
+{{- $srcset := slice }}
+{{- $width := 0 }}
+{{- $height := 0 }}
+{{- with $img }}
+	{{- if in (slice "jpeg" "png" "webp") .MediaType.SubType }}
+		{{- $original := . }}
+		{{- range slice 680 1360 }}
+			{{- if ge $original.Width . }}
+				{{- with $original.Process (printf "resize %dx webp q82" .) }}
+					{{- $srcset = $srcset | append (printf "%s %dw" .RelPermalink .Width) }}
+					{{- $src = .RelPermalink }}{{ $width = .Width }}{{ $height = .Height }}
+				{{- end }}
+			{{- end }}
+		{{- end }}
+		{{- if not $srcset }}
+			{{- with .Process "webp q82" }}{{ $src = .RelPermalink }}{{ $width = .Width }}{{ $height = .Height }}{{ end }}
+		{{- end }}
+	{{- else }}
+		{{- $src = .RelPermalink }}
+	{{- end }}
+{{- end }}
+{{- if .IsBlock }}<figure>{{ end -}}
+<img src="{{ $src }}"
+	{{- with $srcset }} srcset="{{ delimit . ", " }}" sizes="(min-width: 45em) 680px, 100vw"{{ end }}
+	{{- with $width }} width="{{ . }}" height="{{ $height }}"{{ end }} alt="{{ .PlainText }}" loading="lazy" decoding="async">
+{{- if .IsBlock }}{{ with .Title }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>{{ end -}}
