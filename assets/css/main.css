@@ -1,0 +1,714 @@
+/*
+ * saboia.it, one stylesheet and no framework.
+ *
+ * Colours are sampled from the home photo (assets/images/alpenglow.jpg):
+ * Ridge is the far ridges, Dusk the evening sky, Glacier the pale sky,
+ * Alpenglow the light on the summit and Night the sky after it. Alpenglow is
+ * the only warm colour and is used as a highlight only (link underlines,
+ * selection), so the photo stays the one loud thing on the page.
+ *
+ * Type: JetBrains Mono for the name, titles, navigation and code; Source
+ * Serif 4 (optical sizes) for everything you read. The monospace speaks for
+ * the engineer and the serif for the essays, the two halves of the site.
+ */
+
+/* ========== Fonts ==========
+ * Subsets of the OFL fonts in static/fonts/ (see README.md for how they were
+ * made). The -ext files hold Latin Extended-A and Greek (and, for the
+ * monospace, box drawing for diagrams in code) and only download on pages
+ * that use those characters. */
+
+@font-face {
+	font-family: "Source Serif 4";
+	src: url("/fonts/source-serif-4-roman.woff2") format("woff2");
+	font-weight: 400 600;
+	font-style: normal;
+	font-display: swap;
+	unicode-range: U+0000-00FF, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+21A9, U+2212, U+2215;
+}
+@font-face {
+	font-family: "Source Serif 4";
+	src: url("/fonts/source-serif-4-roman-ext.woff2") format("woff2");
+	font-weight: 400 600;
+	font-style: normal;
+	font-display: swap;
+	unicode-range: U+0100-017F, U+0192, U+0218-021B, U+0300-036F, U+0370-03FF, U+2116, U+221E, U+2248, U+2260, U+2264-2265;
+}
+@font-face {
+	font-family: "Source Serif 4";
+	src: url("/fonts/source-serif-4-italic.woff2") format("woff2");
+	font-weight: 400;
+	font-style: italic;
+	font-display: swap;
+	unicode-range: U+0000-00FF, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+21A9, U+2212, U+2215;
+}
+@font-face {
+	font-family: "Source Serif 4";
+	src: url("/fonts/source-serif-4-italic-ext.woff2") format("woff2");
+	font-weight: 400;
+	font-style: italic;
+	font-display: swap;
+	unicode-range: U+0100-017F, U+0192, U+0218-021B, U+0300-036F, U+0370-03FF, U+2116, U+221E, U+2248, U+2260, U+2264-2265;
+}
+@font-face {
+	font-family: "JetBrains Mono";
+	src: url("/fonts/jetbrains-mono.woff2") format("woff2");
+	font-weight: 300 600;
+	font-style: normal;
+	font-display: swap;
+	unicode-range: U+0000-00FF, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+21A9, U+2212, U+2215;
+}
+@font-face {
+	font-family: "JetBrains Mono";
+	src: url("/fonts/jetbrains-mono-ext.woff2") format("woff2");
+	font-weight: 300 600;
+	font-style: normal;
+	font-display: swap;
+	unicode-range: U+0100-017F, U+0192, U+0218-021B, U+0300-036F, U+0370-03FF, U+2116, U+221E, U+2248, U+2260, U+2264-2265, U+2500-259F, U+25A0-25FF;
+}
+@font-face {
+	font-family: "JetBrains Mono";
+	src: url("/fonts/jetbrains-mono-italic.woff2") format("woff2");
+	font-weight: 400;
+	font-style: italic;
+	font-display: swap;
+	unicode-range: U+0000-00FF, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+21A9, U+2212, U+2215;
+}
+@font-face {
+	font-family: "JetBrains Mono";
+	src: url("/fonts/jetbrains-mono-italic-ext.woff2") format("woff2");
+	font-weight: 400;
+	font-style: italic;
+	font-display: swap;
+	unicode-range: U+0100-017F, U+0192, U+0218-021B, U+0300-036F, U+0370-03FF, U+2116, U+221E, U+2248, U+2260, U+2264-2265, U+2500-259F, U+25A0-25FF;
+}
+
+/* ========== Tokens ========== */
+
+:root {
+	--snow: #ffffff;
+	--ridge: #1f2b36;
+	--dusk: #4f6379;
+	--glacier: #e6eaee;
+	--alpenglow: #f2c4ba;
+	--night: #18212b;
+
+	--bg: var(--snow);
+	--text: var(--ridge);
+	--muted: var(--dusk);
+	--link: var(--dusk);
+	/* Alpenglow one step deeper, so a thin underline still reads on white. */
+	--underline: #e3a597;
+	--rule: var(--glacier);
+	--code-bg: #f2f4f6;
+	--selection: var(--alpenglow);
+	--focus: var(--dusk);
+
+	--code-comment: #5a6878;
+	--code-keyword: var(--ridge);
+	--code-string: #9a4a4f;
+	--code-number: #3e5f4a;
+	--code-type: var(--dusk);
+
+	--serif: "Source Serif 4", "Iowan Old Style", Charter, "Sitka Text", Cambria, Georgia, serif;
+	--mono: "JetBrains Mono", ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+	--display: var(--mono);
+
+	--text-sm: 0.9375rem;
+	--text-md: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+	--text-lg: clamp(1.1875rem, 1.05rem + 0.45vw, 1.375rem);
+	--measure: 66ch;
+	--gutter: clamp(1.25rem, 4.5vw, 4.5rem);
+
+	color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--bg: var(--night);
+		--text: var(--glacier);
+		--muted: #a3b0bf;
+		--link: var(--alpenglow);
+		--underline: rgb(242 196 186 / 0.45);
+		--rule: #2c3846;
+		--code-bg: #1f2a36;
+		--selection: rgb(242 196 186 / 0.3);
+		--focus: var(--alpenglow);
+
+		--code-comment: #8e9bab;
+		--code-keyword: var(--glacier);
+		--code-string: var(--alpenglow);
+		--code-number: #a9c9a4;
+		--code-type: #b9c6d6;
+	}
+}
+
+/* ========== Base ========== */
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+}
+
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--text);
+	font-family: var(--serif);
+	font-size: var(--text-md);
+	line-height: 1.6;
+	/* Old-style figures sit in running text the way lowercase does. */
+	font-variant-numeric: oldstyle-nums proportional-nums;
+	text-rendering: optimizeLegibility;
+}
+
+img,
+picture {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+
+h1,
+h2,
+h3 {
+	text-wrap: balance;
+}
+
+p,
+li {
+	text-wrap: pretty;
+}
+
+a {
+	color: var(--link);
+	text-decoration-line: underline;
+	text-decoration-color: var(--underline);
+	text-decoration-thickness: 0.08em;
+	text-underline-offset: 0.2em;
+}
+
+a:hover {
+	color: var(--text);
+	text-decoration-color: currentColor;
+}
+
+::selection {
+	background: var(--selection);
+	color: var(--text);
+}
+
+:focus-visible {
+	outline: 2px solid var(--focus);
+	outline-offset: 3px;
+	border-radius: 2px;
+}
+
+.skip {
+	position: absolute;
+	left: 1rem;
+	top: -10rem;
+	z-index: 10;
+	padding: 0.5rem 0.75rem;
+	background: var(--bg);
+	color: var(--text);
+}
+
+.skip:focus {
+	top: 1rem;
+}
+
+time {
+	white-space: nowrap;
+}
+
+/* ========== Navigation ==========
+ * Shared by the home panel and the inner masthead; the home overrides below
+ * have the same specificity and win by coming later. */
+
+.nav,
+.elsewhere {
+	font-family: var(--display);
+}
+
+.nav ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 1.4rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font-size: 0.9375rem;
+}
+
+.nav a {
+	color: var(--muted);
+	text-decoration-line: none;
+}
+
+.nav a:hover,
+.nav a[aria-current] {
+	color: var(--text);
+	text-decoration-line: underline;
+	text-decoration-color: var(--underline);
+	text-decoration-thickness: 0.12em;
+}
+
+.elsewhere {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 1.25rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font-size: 0.8125rem;
+}
+
+/* ========== The window: the photo, wide on home, narrow inside ========== */
+
+.window {
+	margin: 0;
+	overflow: hidden;
+	background: #4f6379;
+}
+
+.window picture,
+.window img {
+	width: 100%;
+	height: 100%;
+}
+
+.window img {
+	object-fit: cover;
+	/* Keeps the lit summit in frame at every crop. */
+	object-position: 63% 30%;
+}
+
+/* ========== Home ========== */
+
+.split {
+	display: grid;
+	grid-template-columns: minmax(24rem, 2fr) 3fr;
+	min-height: 100vh;
+	min-height: 100dvh;
+}
+
+.panel {
+	display: flex;
+	flex-direction: column;
+	padding: clamp(2.5rem, 8vh, 5.5rem) var(--gutter) clamp(2rem, 6vh, 3.5rem);
+}
+
+.panel-head {
+	margin-bottom: clamp(2rem, 6vh, 3.5rem);
+}
+
+.home .window {
+	position: sticky;
+	top: 0;
+	height: 100vh;
+	height: 100dvh;
+}
+
+.name {
+	margin: 0 0 0.3em;
+	font-family: var(--display);
+	font-weight: 300;
+	font-size: clamp(2.75rem, 1.2rem + 4vw, 5.25rem);
+	line-height: 1;
+	/* Monospaced letters sit far apart at display sizes. */
+	letter-spacing: -0.035em;
+	color: var(--text);
+}
+
+.name span {
+	display: block;
+}
+
+.intro {
+	max-width: 36ch;
+	font-size: var(--text-lg);
+	line-height: 1.5;
+}
+
+.intro p {
+	margin: 0 0 0.6em;
+}
+
+.recent {
+	margin-top: clamp(2rem, 6vh, 3.5rem);
+}
+
+.recent h2 {
+	margin: 0 0 0.75rem;
+	font-size: var(--text-md);
+	font-weight: 600;
+}
+
+/* At the foot of the panel when there is room, after the content when not. */
+.panel-foot {
+	margin-top: auto;
+	padding-top: clamp(2.5rem, 7vh, 5rem);
+}
+
+.nav--home ul {
+	gap: 0.25rem 1.6rem;
+	font-size: 1.0625rem;
+}
+
+.nav--home a {
+	color: var(--text);
+	text-decoration-line: underline;
+	text-decoration-color: var(--underline);
+	text-decoration-thickness: 0.08em;
+}
+
+.nav--home a:hover {
+	text-decoration-color: currentColor;
+}
+
+.home .elsewhere a {
+	color: var(--muted);
+}
+
+/* With motion allowed, the photo warms up once on load, from dusk to
+   alpenglow. filter (not opacity) so the image still paints immediately. */
+@media (prefers-reduced-motion: no-preference) {
+	.home .window img {
+		animation: alpenglow 1.6s ease-out both;
+	}
+}
+
+@keyframes alpenglow {
+	from {
+		filter: saturate(0.25) brightness(0.88);
+	}
+	to {
+		filter: none;
+	}
+}
+
+/* ========== Lists of posts ========== */
+
+.post-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.post-list li + li {
+	margin-top: 0.7rem;
+}
+
+.post-list a {
+	font-size: var(--text-md);
+	line-height: 1.35;
+}
+
+.post-list .when {
+	display: block;
+	color: var(--muted);
+	font-size: var(--text-sm);
+}
+
+.lang {
+	margin-left: 0.35em;
+	color: var(--muted);
+	font-size: 0.8em;
+	letter-spacing: 0.04em;
+	text-decoration: none;
+}
+
+/* ========== Inner pages ========== */
+
+.frame {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.inner .window {
+	height: clamp(5.5rem, 15vh, 9rem);
+}
+
+.column {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	padding: clamp(1.25rem, 3.5vh, 2.25rem) var(--gutter) 2rem;
+}
+
+.column > main {
+	flex: 1;
+}
+
+.masthead {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0.5rem 2rem;
+	max-width: 56rem;
+}
+
+.site-name {
+	font-family: var(--display);
+	font-size: 1.125rem;
+	font-weight: 500;
+	line-height: 1.2;
+	letter-spacing: -0.02em;
+	word-spacing: -0.2em;
+	color: var(--text);
+	text-decoration: none;
+}
+
+.site-foot {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 0.5rem 2rem;
+	max-width: 56rem;
+	margin-top: clamp(3rem, 10vh, 6rem);
+	padding-top: 1.25rem;
+	border-top: 1px solid var(--rule);
+	color: var(--muted);
+	font-size: var(--text-sm);
+}
+
+.site-foot p {
+	margin: 0;
+}
+
+/* ========== Posts and pages ========== */
+
+.page-head {
+	max-width: 56rem;
+	margin: clamp(2.5rem, 9vh, 5.5rem) 0 clamp(1.5rem, 4vh, 2.5rem);
+}
+
+.title {
+	max-width: 22ch;
+	margin: 0;
+	font-family: var(--display);
+	font-weight: 300;
+	font-size: clamp(1.875rem, 1.25rem + 2vw, 2.875rem);
+	line-height: 1.15;
+	letter-spacing: -0.03em;
+	/* A monospaced word space is a full cell wide; at this size it reads as a gap. */
+	word-spacing: -0.2em;
+}
+
+.meta {
+	margin: 0.75rem 0 0;
+	color: var(--muted);
+	font-size: var(--text-sm);
+}
+
+.prose {
+	max-width: var(--measure);
+	hyphens: auto;
+	hyphenate-limit-chars: 8 4 4;
+	-webkit-hyphens: auto;
+	overflow-wrap: break-word;
+}
+
+.prose > * {
+	margin-top: 0;
+	margin-bottom: 0;
+}
+
+.prose > * + * {
+	margin-top: 1em;
+}
+
+.prose h2 {
+	margin-top: 2.2em;
+	font-size: 1.35em;
+	font-weight: 600;
+	line-height: 1.25;
+}
+
+.prose h3 {
+	margin-top: 1.8em;
+	font-size: 1.1em;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.prose h2 + *,
+.prose h3 + * {
+	margin-top: 0.5em;
+}
+
+.prose ul,
+.prose ol {
+	padding-left: 1.4em;
+}
+
+.prose li + li {
+	margin-top: 0.35em;
+}
+
+.prose blockquote {
+	margin-left: 0;
+	padding-left: 1.25em;
+	border-left: 2px solid var(--rule);
+}
+
+.prose strong {
+	font-weight: 600;
+}
+
+.prose code {
+	padding: 0.1em 0.3em;
+	border-radius: 3px;
+	background: var(--code-bg);
+	font-family: var(--mono);
+	font-size: 0.8em;
+	hyphens: none;
+}
+
+.prose pre {
+	padding: 1em 1.25em;
+	overflow-x: auto;
+	border-radius: 4px;
+	background: var(--code-bg);
+	font-size: 0.8em;
+	line-height: 1.55;
+	tab-size: 4;
+	hyphens: none;
+}
+
+.prose pre code {
+	padding: 0;
+	background: none;
+	font-size: inherit;
+}
+
+.prose hr {
+	width: 4em;
+	margin: 2.5em 0;
+	border: 0;
+	border-top: 1px solid var(--rule);
+}
+
+.prose figure {
+	margin-left: 0;
+	margin-right: 0;
+}
+
+.prose figcaption {
+	margin-top: 0.5em;
+	color: var(--muted);
+	font-size: var(--text-sm);
+}
+
+.prose table {
+	border-collapse: collapse;
+	font-size: 0.92em;
+	font-variant-numeric: lining-nums tabular-nums;
+}
+
+.prose th,
+.prose td {
+	padding: 0.4em 1em 0.4em 0;
+	border-bottom: 1px solid var(--rule);
+	text-align: left;
+	vertical-align: top;
+}
+
+.prose th {
+	font-weight: 600;
+}
+
+/* Footnotes: Goldmark emits <sup><a class="footnote-ref"> and a
+   div.footnotes with an <hr> and an ordered list. */
+.prose sup {
+	line-height: 0;
+}
+
+.footnote-ref {
+	text-decoration: none;
+}
+
+.footnotes {
+	margin-top: 3em;
+	font-size: var(--text-sm);
+}
+
+.footnotes hr {
+	width: 4em;
+	margin: 0 0 1em;
+	border: 0;
+	border-top: 1px solid var(--rule);
+}
+
+.footnotes ol {
+	padding-left: 1.2em;
+}
+
+.footnote-backref {
+	text-decoration: none;
+}
+
+.post-foot {
+	max-width: var(--measure);
+	margin-top: 3rem;
+	color: var(--muted);
+	font-size: var(--text-sm);
+}
+
+.post-foot p {
+	margin: 0 0 0.5rem;
+}
+
+.pager {
+	display: grid;
+	gap: 0.25rem;
+	margin-top: 1.5rem;
+}
+
+/* ========== Small screens ========== */
+
+/* Below 992 px the home photo becomes a band above the text. */
+@media (max-width: 61.99em) {
+	.split {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.home .window {
+		order: -1;
+		position: relative;
+		height: 42vh;
+		min-height: 15rem;
+	}
+
+	.panel {
+		padding-top: clamp(2rem, 5vh, 3rem);
+	}
+}
+
+/* From 1200 px inner pages get the narrow window beside the column. */
+@media (min-width: 75em) {
+	.frame {
+		grid-template-columns: clamp(15rem, 24vw, 24rem) minmax(0, 1fr);
+	}
+
+	.inner .window {
+		position: sticky;
+		top: 0;
+		height: 100vh;
+		height: 100dvh;
+	}
+
+	.column {
+		min-height: 100vh;
+		min-height: 100dvh;
+		padding-top: clamp(1.75rem, 5vh, 3rem);
+	}
+}

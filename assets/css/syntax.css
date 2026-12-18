@@ -1,0 +1,107 @@
+/*
+ * Code highlighting for Chroma's classes (markup.highlight.noClasses = false).
+ * Hand-mapped to the site's palette rather than a stock Chroma theme, so code
+ * follows light/dark mode through the --code-* tokens in main.css and stays
+ * in the same family as everything else. Only the main token groups are
+ * coloured; everything unlisted renders in the text colour.
+ */
+
+.chroma .c,
+.chroma .ch,
+.chroma .cm,
+.chroma .c1,
+.chroma .cs,
+.chroma .cp,
+.chroma .cpf,
+.chroma .gp,
+.chroma .go {
+	color: var(--code-comment);
+}
+
+.chroma .c,
+.chroma .ch,
+.chroma .cm,
+.chroma .c1,
+.chroma .cs {
+	font-style: italic;
+}
+
+.chroma .k,
+.chroma .kc,
+.chroma .kd,
+.chroma .kn,
+.chroma .kp,
+.chroma .kr,
+.chroma .ow {
+	color: var(--code-keyword);
+	font-weight: 600;
+}
+
+.chroma .kt,
+.chroma .nb,
+.chroma .bp,
+.chroma .nc,
+.chroma .nn,
+.chroma .nt,
+.chroma .nd,
+.chroma .na {
+	color: var(--code-type);
+}
+
+.chroma .s,
+.chroma .sa,
+.chroma .sb,
+.chroma .sc,
+.chroma .dl,
+.chroma .sd,
+.chroma .s2,
+.chroma .se,
+.chroma .sh,
+.chroma .si,
+.chroma .sx,
+.chroma .sr,
+.chroma .s1,
+.chroma .ss,
+.chroma .gd {
+	color: var(--code-string);
+}
+
+.chroma .m,
+.chroma .mb,
+.chroma .mf,
+.chroma .mh,
+.chroma .mi,
+.chroma .il,
+.chroma .mo,
+.chroma .no,
+.chroma .gi {
+	color: var(--code-number);
+}
+
+.chroma .ge {
+	font-style: italic;
+}
+
+.chroma .gs,
+.chroma .gh,
+.chroma .gu {
+	font-weight: 600;
+}
+
+/* Chroma tags tokens it cannot parse as errors; don't shout about it. */
+.chroma .err {
+	color: inherit;
+	background: none;
+}
+
+.chroma .hl {
+	display: block;
+	background: var(--rule);
+}
+
+.chroma .ln,
+.chroma .lnt {
+	margin-right: 1em;
+	color: var(--code-comment);
+	user-select: none;
+}
