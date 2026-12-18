@@ -1,0 +1,30 @@
+{{- /*
+Returns when the CV last changed, as a time.Time, or "" when unknown.
+
+The PDFs live on saboia.it, so the date is that of the last commit to cv.pdf
+in the repo brunosaboia/cv-data publishes them to, from the GitHub API. CI
+passes its token as HUGO_GITHUB_TOKEN for a higher rate limit. hugo.toml
+caches the response for an hour (caches.getresource), so the date can't go
+stale.
+
+A failed request (offline, rate limited) leaves the date out instead of
+failing the build, and the daily scheduled build brings it back. It fails
+silently because templates can only log at warning level, which the strict
+build treats as an error; the CI workflow flags a CV page without a date.
+*/ -}}
+{{- $url := "https://api.github.com/repos/saboia-it/saboia-it.github.io/commits?path=assets/pdf/cv/cv.pdf&per_page=1" }}
+{{- $headers := dict "Accept" "application/vnd.github+json" "X-GitHub-Api-Version" "2022-11-28" }}
+{{- with getenv "HUGO_GITHUB_TOKEN" }}
+	{{- $headers = merge $headers (dict "Authorization" (printf "Bearer %s" .)) }}
+{{- end }}
+{{- $date := "" }}
+{{- with try (resources.GetRemote $url (dict "headers" $headers)) }}
+	{{- with .Value }}
+		{{- with . | transform.Unmarshal }}
+			{{- with index . 0 }}
+				{{- $date = time.AsTime .commit.committer.date }}
+			{{- end }}
+		{{- end }}
+	{{- end }}
+{{- end }}
+{{- return $date }}

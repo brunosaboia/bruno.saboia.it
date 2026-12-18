@@ -673,6 +673,35 @@ time {
 	margin-top: 1.5rem;
 }
 
+/* ========== CV ==========
+ * A page's main links (here the PDFs, on Projects the repos) are set like
+ * the home nav: text colour, alpenglow underline. */
+
+.downloads {
+	display: grid;
+	justify-items: start;
+	gap: 0.65rem;
+	margin: 2.25rem 0 0;
+	padding: 0;
+	list-style: none;
+	font-family: var(--display);
+	font-size: 1.0625rem;
+	line-height: 1.35;
+}
+
+.downloads a {
+	color: var(--text);
+}
+
+.downloads a:hover {
+	text-decoration-color: currentColor;
+}
+
+.downloads + .meta {
+	max-width: var(--measure);
+	margin-top: 2rem;
+}
+
 /* ========== Small screens ========== */
 
 /* Below 992 px the home photo becomes a band above the text. */

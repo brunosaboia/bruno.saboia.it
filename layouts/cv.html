@@ -1,0 +1,22 @@
+{{ define "main" }}
+<article>
+	<header class="page-head">
+		<h1 class="title">{{ .Title }}</h1>
+	</header>
+	<div class="prose">
+		{{ .Content }}
+	</div>
+	{{- /* Only the two variants without personal details are linked; see
+	     hugo.toml. nofollow: the PDFs are for people, not for indexing. */}}
+	{{- with site.Params.cv }}
+	<ul class="downloads">
+		<li><a href="{{ .pdf }}" type="application/pdf" rel="nofollow">Download my CV (PDF)</a></li>
+		<li><a href="{{ .plain }}" type="application/pdf" rel="nofollow">Plain version for job portals (PDF)</a></li>
+	</ul>
+	{{- end }}
+	<p class="meta">
+		{{- with partial "cv-updated.html" . }}Last updated <time datetime="{{ .Format "2006-01-02" }}">{{ . | time.Format ":date_long" }}</time>. {{ end -}}
+		I build both from a single JSON file with my <a href="{{ "projects/" | relURL }}">CV generator</a>.
+	</p>
+</article>
+{{ end }}

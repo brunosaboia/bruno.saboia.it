@@ -48,6 +48,12 @@ capitalizeListTitles = false
 	# Colours come from assets/css/syntax.css, so they follow light/dark mode.
 	noClasses = false
 
+# The CV page asks the GitHub API when the CV last changed (see
+# layouts/_partials/cv-updated.html). Hugo keeps remote responses forever by
+# default, which would freeze that date.
+[caches.getresource]
+	maxAge = '1h'
+
 [menus]
 	[[menus.main]]
 		name = 'Writing'
