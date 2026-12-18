@@ -1,0 +1,20 @@
+# Listed on /projects/, newest first. "post" names a post about the project;
+# the link appears once that post is published.
+- name: CV generator
+  url: https://github.com/brunosaboia/cv
+  when: since 2025
+  summary: Builds my CV from a single JSON file, through a Jinja2 template and LaTeX, with variants for different job markets and a plain one for job portals.
+  tools: [Python, Jinja2, LaTeX, GitHub Actions]
+  post: /writing/how-my-cv-builds-itself
+
+- name: xps-tools
+  url: https://github.com/brunosaboia/xps-tools
+  when: 2016, updated 2026
+  summary: Writes text annotations onto existing XPS documents, using the fonts already embedded in the file.
+  tools: [C#, .NET 10]
+
+- name: DocSel
+  url: https://github.com/brunosaboia/DocSel
+  when: "2017"
+  summary: A C# library that fills PDF forms from an object’s properties, turning strings into text fields, enums into multiple choice and booleans into yes-or-no boxes.
+  tools: [C#, PDFsharp]

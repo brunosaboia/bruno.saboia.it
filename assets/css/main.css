@@ -702,6 +702,54 @@ time {
 	margin-top: 2rem;
 }
 
+/* ========== Projects ========== */
+
+.projects {
+	max-width: var(--measure);
+	margin: 2.5rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.projects li + li {
+	margin-top: 2.25rem;
+}
+
+.projects h2 {
+	margin: 0;
+	font-family: var(--display);
+	font-size: 1.0625rem;
+	font-weight: 500;
+	line-height: 1.35;
+}
+
+.projects h2 a {
+	color: var(--text);
+}
+
+.projects h2 a:hover {
+	text-decoration-color: currentColor;
+}
+
+.projects .when {
+	margin-left: 0.4em;
+	color: var(--muted);
+	font-family: var(--serif);
+	font-size: var(--text-sm);
+	font-weight: 400;
+	white-space: nowrap;
+}
+
+.projects p {
+	margin: 0.4rem 0 0;
+}
+
+.projects .tools {
+	margin-top: 0.3rem;
+	color: var(--muted);
+	font-size: var(--text-sm);
+}
+
 /* ========== Small screens ========== */
 
 /* Below 992 px the home photo becomes a band above the text. */

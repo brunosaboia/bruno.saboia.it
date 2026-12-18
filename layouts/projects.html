@@ -1,0 +1,19 @@
+{{ define "main" }}
+<article>
+	<header class="page-head">
+		<h1 class="title">{{ .Title }}</h1>
+	</header>
+	<div class="prose">
+		{{ .Content }}
+	</div>
+	<ul class="projects">
+		{{- range hugo.Data.projects }}
+		<li>
+			<h2><a href="{{ .url }}">{{ .name }}</a> <span class="when">{{ .when }}</span></h2>
+			<p>{{ .summary }}{{ with .post }}{{ with site.GetPage . }} I wrote about it in “<a href="{{ .RelPermalink }}">{{ .Title }}</a>”.{{ end }}{{ end }}</p>
+			<p class="tools">{{ delimit .tools ", " }}</p>
+		</li>
+		{{- end }}
+	</ul>
+</article>
+{{ end }}
