@@ -5,7 +5,7 @@ description: About Bruno Saboia, software engineer and economist in Switzerland.
 
 I'm Bruno Saboia, a software engineer and economist living in Switzerland.
 
-I've built software for banks, insurers, international organisations and startups for more than twenty years: from Fortaleza, in Brazil, then Athens, Copenhagen, Basel and Winterthur, and remotely for companies in the United States and across Europe. Most recently I worked on LLM assistants at AXA and the Bank for International Settlements, and before that on payment systems in Denmark. My [CV](/cv/) has the details.
+I've built software for banks, insurers, international organisations and startups for more than twenty years: from Fortaleza, in Brazil, then Athens, Copenhagen, Basel and Winterthur, and remotely for companies in the United States and across Europe. My [CV](/cv/) has the details.
 
 I studied economics at the [Federal University of Ceará](https://www.ufc.br/), with an exchange at the University of Liechtenstein. I've published papers on Brazil's worst recession in a century and on Bitcoin; they're listed with my [writing](/writing/#papers).
 
