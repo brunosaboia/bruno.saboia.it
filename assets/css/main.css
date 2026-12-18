@@ -673,6 +673,33 @@ time {
 	margin-top: 1.5rem;
 }
 
+/* ========== Justified text ==========
+ * Running text is set justified. Hyphenation is what keeps the word spaces
+ * of a justified line even, so it comes along. Headings, lists of links,
+ * metadata, citations and code stay ragged, and so does the home intro: its
+ * column holds about 36 characters at a larger size, too few for even
+ * spacing. */
+
+.prose p,
+.prose li,
+.projects li > p:not(.tools) {
+	text-align: justify;
+	hyphens: auto;
+	-webkit-hyphens: auto;
+	/* More places to break than in ragged text (words from 6 letters, at
+	   least 3 each side), so lines stretch less. */
+	hyphenate-limit-chars: 6 3 3;
+	/* Chrome's "pretty" wrapping shortens lines to avoid a lone last word,
+	   and justification then stretches them. Plain wrapping fills them. */
+	text-wrap: wrap;
+}
+
+/* Footnotes are short and full of URLs, which can't be hyphenated. */
+.footnotes p,
+.footnotes li {
+	text-align: start;
+}
+
 /* ========== Writing index: years and papers ========== */
 
 .year,
