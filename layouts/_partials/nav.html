@@ -1,0 +1,14 @@
+{{- /*
+@context {page}   page  The current page.
+@context {string} class CSS classes for the nav element.
+*/ -}}
+{{- $page := .page }}
+<nav class="{{ .class }}" aria-label="Site">
+	<ul>
+		{{- range site.Menus.main }}
+		{{- $current := "" }}
+		{{- if $page.IsMenuCurrent .Menu . }}{{ $current = "page" }}{{ else if $page.HasMenuCurrent .Menu . }}{{ $current = "true" }}{{ end }}
+		<li><a href="{{ .URL }}"{{ with $current }} aria-current="{{ . }}"{{ end }}>{{ .Name }}</a></li>
+		{{- end }}
+	</ul>
+</nav>

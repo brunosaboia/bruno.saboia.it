@@ -1,0 +1,14 @@
+{{- /*
+@context {pages}  pages  Posts to list, newest first.
+@context {string} format Date layout for time.Format, e.g. ":date_long".
+*/ -}}
+{{- $format := .format }}
+<ul class="post-list">
+	{{- range .pages }}
+	<li>
+		<a href="{{ .RelPermalink }}"{{ with .Params.language }} lang="{{ . }}"{{ end }}>{{ .Title }}</a>
+		{{- with .Params.language }}{{ if hasPrefix . "pt" }}<abbr class="lang" title="In Portuguese">PT</abbr>{{ end }}{{ end }}
+		<time class="when" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format $format }}</time>
+	</li>
+	{{- end }}
+</ul>

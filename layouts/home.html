@@ -1,0 +1,28 @@
+{{ define "body" }}
+<div class="split">
+	<div class="panel">
+		{{- /* The nav sits under the name, not at the foot of the panel: with a
+		     few recent posts the panel outgrows a laptop screen, and the way
+		     around the site must stay visible on load. */}}
+		<header class="panel-head">
+			<h1 class="name">{{ range split site.Title " " }}<span>{{ . }}</span> {{ end }}</h1>
+			{{ partial "nav.html" (dict "page" . "class" "nav nav--home") }}
+		</header>
+		<main id="main" class="panel-main">
+			<div class="intro">
+				{{ .Content }}
+			</div>
+			{{- with first 3 (where site.RegularPages "Section" "writing") }}
+			<section class="recent" aria-labelledby="recent-heading">
+				<h2 id="recent-heading">Recent writing</h2>
+				{{ partial "post-list.html" (dict "pages" . "format" ":date_long") }}
+			</section>
+			{{- end }}
+		</main>
+		<footer class="panel-foot">
+			{{ partial "elsewhere.html" . }}
+		</footer>
+	</div>
+	{{ partial "window.html" (dict "variant" "wide" "sizes" "(min-width: 62em) 150vh, 100vw" "alt" "Snow-capped peaks glowing pink at sunset, above an alpine village and meadows") }}
+</div>
+{{ end }}

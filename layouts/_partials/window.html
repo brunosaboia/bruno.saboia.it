@@ -1,0 +1,25 @@
+{{- /*
+The photo, as a window: "wide" beside the home panel, "narrow" beside inner
+pages (a band on top on small screens). The source is 1200 px wide, so every
+size up to that is offered as AVIF, with WebP for browsers without AVIF.
+
+@context {string} variant "wide" or "narrow".
+@context {string} sizes   The img sizes attribute. object-fit: cover scales
+                          the image to the window's height, hence vh units.
+@context {string} alt     Empty for the narrow window, which only repeats it.
+*/ -}}
+{{- $img := resources.Get "images/alpenglow.jpg" }}
+{{- $avif := slice }}
+{{- $webp := slice }}
+{{- range slice 600 900 1200 }}
+	{{- with $img.Process (printf "resize %dx avif q60" .) }}{{ $avif = $avif | append (printf "%s %dw" .RelPermalink .Width) }}{{ end }}
+	{{- with $img.Process (printf "resize %dx webp q78" .) }}{{ $webp = $webp | append (printf "%s %dw" .RelPermalink .Width) }}{{ end }}
+{{- end }}
+{{- $fallback := $img.Process "resize 1200x webp q78" }}
+<figure class="window window--{{ .variant }}">
+	<picture>
+		<source type="image/avif" srcset="{{ delimit $avif ", " }}" sizes="{{ .sizes }}">
+		<img src="{{ $fallback.RelPermalink }}" srcset="{{ delimit $webp ", " }}" sizes="{{ .sizes }}" width="{{ $fallback.Width }}" height="{{ $fallback.Height }}" alt="{{ .alt }}"
+			{{- if eq .variant "wide" }} fetchpriority="high"{{ else }} fetchpriority="low" decoding="async"{{ end }}>
+	</picture>
+</figure>

@@ -1,0 +1,7 @@
+{{ define "main" }}
+<header class="page-head">
+	<h1 class="title">{{ .Title | strings.FirstUpper }}</h1>
+	<p class="meta">Posts tagged “{{ .Title }}”. <a href="{{ "tags/" | relURL }}">All topics</a></p>
+</header>
+{{ partial "post-list.html" (dict "pages" .Pages "format" ":date_long") }}
+{{ end }}

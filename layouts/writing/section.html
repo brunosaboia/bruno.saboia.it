@@ -1,0 +1,12 @@
+{{ define "main" }}
+<header class="page-head">
+	<h1 class="title">{{ .Title }}</h1>
+</header>
+{{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+{{- range .Pages.GroupByDate "2006" }}
+<section class="year" aria-labelledby="year-{{ .Key }}">
+	<h2 id="year-{{ .Key }}">{{ .Key }}</h2>
+	{{ partial "post-list.html" (dict "pages" .Pages "format" "2 January") }}
+</section>
+{{- end }}
+{{ end }}

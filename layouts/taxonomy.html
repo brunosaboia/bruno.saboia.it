@@ -1,0 +1,13 @@
+{{ define "main" }}
+<header class="page-head">
+	<h1 class="title">Topics</h1>
+</header>
+<ul class="post-list">
+	{{- range .Pages }}
+	<li>
+		<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+		<span class="when">{{ len .Pages }} {{ cond (eq (len .Pages) 1) "post" "posts" }}</span>
+	</li>
+	{{- end }}
+</ul>
+{{ end }}

@@ -1,0 +1,7 @@
+{{ define "main" }}
+<header class="page-head">
+	<h1 class="title">{{ .Title }}</h1>
+</header>
+{{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+{{ partial "post-list.html" (dict "pages" .Pages "format" ":date_long") }}
+{{ end }}
