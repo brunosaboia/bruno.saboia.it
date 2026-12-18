@@ -1,0 +1,67 @@
+# Site configuration. Build with `make build`; see README.md.
+
+baseURL = 'https://bruno.saboia.it/'
+locale = 'en-GB'
+title = 'Bruno Saboia'
+timeZone = 'Europe/Zurich'
+
+# Git dates feed .Lastmod (sitemap). A post shows "updated" only when its front
+# matter sets `updated`, so a typo fix doesn't re-date it.
+enableGitInfo = true
+
+# From layouts/robots.txt, so the sitemap address follows baseURL.
+enableRobotsTXT = true
+
+pluralizeListTitles = false
+capitalizeListTitles = false
+
+[params]
+	description = 'Bruno Saboia: software engineer and economist in Switzerland. Writing, papers, projects and CV.'
+	author = 'Bruno Saboia'
+	email = 'bruno@saboia.it'
+	github = 'brunosaboia'
+	linkedin = 'brunosaboia'
+
+	# The CV PDFs are not part of this site. brunosaboia/cv-data publishes them
+	# to saboia-it/saboia-it.github.io, and CVs already sent link to them on
+	# saboia.it, so they stay there and this site only links to them.
+	[params.cv]
+		pdf = 'https://saboia.it/assets/pdf/cv/cv.pdf'
+		plain = 'https://saboia.it/assets/pdf/cv/cv-ats-nolinks.pdf'
+
+[taxonomies]
+	tag = 'tags'
+
+[outputs]
+	home = ['html', 'rss']
+	section = ['html', 'rss']
+	taxonomy = ['html']
+	term = ['html', 'rss']
+
+[services.rss]
+	limit = 30
+
+[markup.goldmark.renderer]
+	unsafe = false
+
+[markup.highlight]
+	# Colours come from assets/css/syntax.css, so they follow light/dark mode.
+	noClasses = false
+
+[menus]
+	[[menus.main]]
+		name = 'Writing'
+		pageRef = '/writing'
+		weight = 10
+	[[menus.main]]
+		name = 'Projects'
+		pageRef = '/projects'
+		weight = 20
+	[[menus.main]]
+		name = 'About'
+		pageRef = '/about'
+		weight = 30
+	[[menus.main]]
+		name = 'CV'
+		pageRef = '/cv'
+		weight = 40
