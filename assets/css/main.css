@@ -673,18 +673,16 @@ time {
 	margin-top: 1.5rem;
 }
 
-/* ========== Writing index: years, papers and reviews ========== */
+/* ========== Writing index: years and papers ========== */
 
 .year,
-.papers,
-.reviews {
+.papers {
 	max-width: var(--measure);
 	margin-top: 2.5rem;
 }
 
 .year h2,
-.papers h2,
-.reviews h2 {
+.papers h2 {
 	margin: 0 0 0.9rem;
 	font-family: var(--display);
 	font-size: 1.0625rem;
@@ -725,20 +723,6 @@ time {
 /* A DOI has no spaces to break at. */
 .doi {
 	overflow-wrap: anywhere;
-}
-
-.reviews ul {
-	margin: 0;
-	padding: 0;
-	list-style: none;
-}
-
-.reviews li + li {
-	margin-top: 0.35rem;
-}
-
-.reviews .when {
-	white-space: nowrap;
 }
 
 /* ========== CV ==========
