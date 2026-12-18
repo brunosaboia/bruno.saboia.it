@@ -27,6 +27,11 @@ papers:
     year: 2015
     doi: 10.5935/0034-7140.20150001
 
-# Markdown, shown after the papers. It names no one: the theses' authors are
-# students, and the review PDFs on saboia.it are deliberately not linked.
-reviews: I've also reviewed five bachelor theses in economics (2021–22) and a paper for the *Journal of Libertarian Studies* (2023).
+# Listed under "Reviews", after the papers; "what" is Markdown. It names no
+# one: the theses' authors are students, and the review PDFs on saboia.it are
+# deliberately not linked.
+reviews:
+  - what: Five bachelor theses in economics
+    when: 2021–22
+  - what: A paper for the *Journal of Libertarian Studies*
+    when: "2023"

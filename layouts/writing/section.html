@@ -11,13 +11,13 @@
 {{- else }}
 <p class="meta">No posts yet. Subscribe to the <a href="{{ "index.xml" | relURL }}">RSS feed</a> to get the first one.</p>
 {{- end }}
-{{- with hugo.Data.papers }}
+{{- with hugo.Data.papers.papers }}
 <section class="papers" aria-labelledby="papers">
 	<h2 id="papers">Papers</h2>
 	{{- /* Chicago style: Journal 22, no. 3 (2019): 383–427. DOIs are shown in
 	     full, as Crossref asks, so they can be copied as they are. */}}
 	<ol class="citations">
-		{{- range .papers }}
+		{{- range . }}
 		<li>
 			<p class="citation-title">{{ .title }}</p>
 			<p>
@@ -35,9 +35,16 @@
 		</li>
 		{{- end }}
 	</ol>
-	{{- with .reviews }}
-	<p class="reviews">{{ . | markdownify }}</p>
-	{{- end }}
+</section>
+{{- end }}
+{{- with hugo.Data.papers.reviews }}
+<section class="reviews" aria-labelledby="reviews">
+	<h2 id="reviews">Reviews</h2>
+	<ul>
+		{{- range . }}
+		<li>{{ .what | markdownify }}, <span class="when">{{ .when }}</span></li>
+		{{- end }}
+	</ul>
 </section>
 {{- end }}
 {{ end }}
