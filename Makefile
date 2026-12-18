@@ -8,7 +8,7 @@ STRICT ?= 1
 HUGOFLAGS = --gc --minify --cleanDestinationDir$(if $(filter 1,$(STRICT)), --panicOnWarning)
 
 # ========== TARGETS ==========
-.PHONY: serve build clean
+.PHONY: serve build clean favicon
 
 # Live preview at http://localhost:1313, drafts included.
 serve:
@@ -20,3 +20,7 @@ build:
 
 clean:
 	rm -rf public resources/_gen .hugo_build.lock
+
+# Redraws static/favicon.* and apple-touch-icon.png from the site's font.
+favicon:
+	uv run scripts/favicon.py
