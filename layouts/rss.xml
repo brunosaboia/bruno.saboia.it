@@ -1,0 +1,39 @@
+{{- /*
+RSS 2.0 for the home page, the writing section and each tag: posts only (the
+built-in feed would list About, CV and Projects too), each with its full text
+in <description>, the element every reader shows. Readers resolve links
+against the feed, not the post, so site paths and footnote anchors are made
+absolute.
+*/ -}}
+{{- $pages := where site.RegularPages "Section" "writing" }}
+{{- if not .IsHome }}{{ $pages = where .Pages "Kind" "page" }}{{ end }}
+{{- with site.Config.Services.RSS.Limit }}{{ if ge . 1 }}{{ $pages = first . $pages }}{{ end }}{{ end }}
+{{- $title := site.Title }}
+{{- if not .IsHome }}{{ $title = printf "%s – %s" .Title site.Title }}{{ end }}
+{{- $rfc822 := "Mon, 02 Jan 2006 15:04:05 -0700" }}
+{{- printf "<?xml version=%q encoding=%q?>" "1.0" "utf-8" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>{{ $title }}</title>
+		<link>{{ .Permalink }}</link>
+		<description>{{ or .Description site.Params.description }}</description>
+		<language>{{ site.Language.Locale }}</language>
+		{{- with $pages }}
+		<lastBuildDate>{{ (index . 0).Date.Format $rfc822 }}</lastBuildDate>
+		{{- end }}
+		{{- with .OutputFormats.Get "rss" }}
+		{{ printf "<atom:link href=%q rel=%q type=%q />" .Permalink "self" .MediaType.Type | safeHTML }}
+		{{- end }}
+		{{- range $pages }}
+		{{- $content := .Content | replaceRE `(href|src)="/([^/])` (printf `${1}="%s${2}` site.BaseURL) }}
+		{{- $content = replace $content `href="#` (printf `href="%s#` .Permalink) }}
+		<item>
+			<title>{{ .Title }}</title>
+			<link>{{ .Permalink }}</link>
+			<guid>{{ .Permalink }}</guid>
+			<pubDate>{{ .Date.Format $rfc822 }}</pubDate>
+			<description>{{ $content | transform.XMLEscape | safeHTML }}</description>
+		</item>
+		{{- end }}
+	</channel>
+</rss>
